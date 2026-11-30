@@ -3,18 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SMP Grade — selling to Kazakhstan and Central Asia</title>
-<meta name="description" content="SMP Grade helps foreign manufacturers and suppliers enter Kazakhstan: market data by HS code, buyers and tenders, landed cost and compliance, local partners.">
+<title>SMPGrade — selling to Kazakhstan and Central Asia</title>
+<meta name="description" content="SMPGrade helps foreign manufacturers and suppliers enter Kazakhstan: market data by HS code, buyers and tenders, landed cost and compliance, local partners.">
 <link rel="canonical" href="https://smpgrade.com/">
+<link rel="alternate" hreflang="en" href="https://smpgrade.com/">
+<link rel="alternate" hreflang="ru" href="https://smpgrade.com/ru">
+<link rel="alternate" hreflang="kk" href="https://smpgrade.com/kz">
+<link rel="alternate" hreflang="x-default" href="https://smpgrade.com/">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SMP Grade — selling to Kazakhstan and Central Asia">
+<meta property="og:title" content="SMPGrade — selling to Kazakhstan and Central Asia">
 <meta property="og:description" content="Market data, buyers and tenders, landed cost and compliance for foreign suppliers entering Kazakhstan.">
 <meta property="og:url" content="https://smpgrade.com/">
 <meta property="og:image" content="https://smpgrade.com/og-image.png">
 <style>
 /* One-page site (29.11.2026, owner's request). Self-contained: own fonts and images, no third-party requests. */
+@font-face { font-family: "Inter"; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url(inter-cyrillic-ext-wght-normal.woff2) format("woff2");
+  unicode-range: U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F; }
+@font-face { font-family: "Inter"; font-style: normal; font-display: swap; font-weight: 100 900;
+  src: url(inter-cyrillic-wght-normal.woff2) format("woff2");
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
 @font-face { font-family: "Inter"; font-style: normal; font-display: swap; font-weight: 100 900;
   src: url(inter-latin-ext-wght-normal.woff2) format("woff2");
   unicode-range: U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
@@ -34,6 +44,9 @@ header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96
 nav { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
 nav a { color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; padding: 8px 10px; border-radius: 8px; }
 nav a:hover { background: var(--soft); }
+.lang { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-left: 4px; }
+.lang a, .lang span { padding: 6px 10px; font-size: 13px; font-weight: 600; border-radius: 0; }
+.lang span { background: var(--navy); color: #fff; }
 .btn { display: inline-block; text-decoration: none; font-weight: 600; border-radius: 10px; padding: 13px 22px; font-size: 16px; }
 .btn-gold { background: var(--gold); color: var(--navy); }
 .btn-ghost { border: 1px solid rgba(255,255,255,.55); color: #fff; }
@@ -68,8 +81,6 @@ h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.15; letter-spacing: -.0
 .contact h2 { color: #fff; }
 .contact .sub { color: rgba(255,255,255,.85); }
 .mail { font-size: clamp(22px, 3vw, 30px); font-weight: 700; color: #fff; word-break: break-word; }
-.ru { border-left: 3px solid var(--teal); padding-left: 18px; max-width: 760px; color: var(--ink-2); }
-.ru h3 { color: var(--ink); margin: 0 0 6px; }
 .contact-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 28px; align-items: start; }
 .form { background: #fff; color: var(--ink); border-radius: var(--radius); padding: 24px; display: grid; gap: 14px; }
 .form label { display: block; font-size: 14px; font-weight: 600; }
@@ -88,7 +99,7 @@ h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.15; letter-spacing: -.0
 footer { padding: 30px 0 40px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); }
 @media (max-width: 900px) {
   .kpis, .cards, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  nav a:not(.btn) { display: none; }
+  nav > a:not(.btn) { display: none; }
 }
 @media (max-width: 760px) { .contact-grid, .f2 { grid-template-columns: 1fr; } }
 @media (max-width: 520px) {
@@ -97,20 +108,32 @@ footer { padding: 30px 0 40px; font-size: 13px; color: var(--muted); border-top:
   .kpis, .cards, .steps { grid-template-columns: 1fr; }
   .hero .wrap { padding-top: 56px; padding-bottom: 60px; }
   section { padding: 56px 0; }
-  .bar img { height: 28px; }
+  .bar { gap: 8px; }
+  .bar img { height: 24px; }
+  nav { flex-wrap: nowrap; }
+  nav .btn { padding: 8px 12px; font-size: 14px; }
+  .lang { margin-left: 0; }
+  .lang a, .lang span { padding: 8px 7px; }
+  nav .btn { white-space: nowrap; }
+}
+@media (max-width: 359px) {
+  .bar { gap: 6px; }
+  .bar img { height: 20px; }
+  nav .btn { padding: 8px 9px; font-size: 13px; }
+  .lang a, .lang span { padding: 8px 5px; font-size: 12px; }
 }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap bar">
-    <a href="#top" aria-label="SMP Grade"><img src="smpg_wordmark.png" alt="SMP Grade" width="132" height="32"></a>
+    <a href="#top" aria-label="SMPGrade"><img src="smpg_wordmark.png" alt="SMPGrade" width="132" height="32"></a>
     <nav aria-label="Main">
       <a href="#numbers">Kazakhstan in numbers</a>
       <a href="#services">What we do</a>
       <a href="#how">How we work</a>
-      <a href="#ru" lang="ru">RU</a>
       <a class="btn" href="#contact">Contact us</a>
+      <span class="lang"><span aria-current="true">EN</span><a href="ru" lang="ru" hreflang="ru">RU</a><a href="kz" lang="kk" hreflang="kk">KZ</a></span>
     </nav>
   </div>
 </header>
@@ -120,7 +143,7 @@ footer { padding: 30px 0 40px; font-size: 13px; color: var(--muted); border-top:
   <div class="wrap">
     <span class="eyebrow">Procurement intelligence for Kazakhstan and Central Asia</span>
     <h1>Sell to Kazakhstan with data, not guesswork</h1>
-    <p class="lead">SMP Grade helps foreign manufacturers and suppliers find the buyers, understand the procurement rules and calculate the landed cost of their products in Kazakhstan — and prepare for the tenders that matter.</p>
+    <p class="lead">SMPGrade helps foreign manufacturers and suppliers find the buyers, understand the procurement rules and calculate the landed cost of their products in Kazakhstan — and prepare for the tenders that matter.</p>
     <div class="ctas">
       <a class="btn btn-gold" href="#contact">Request a market brief</a>
       <a class="btn btn-ghost" href="#services">What we do</a>
@@ -132,14 +155,14 @@ footer { padding: 30px 0 40px; font-size: 13px; color: var(--muted); border-top:
   <div class="wrap">
     <span class="kicker">Kazakhstan in numbers</span>
     <h2>A large import market with published buyer plans</h2>
-    <p class="sub">Kazakhstan imports most of its machinery, equipment and industrial goods. Its largest buyers publish their annual procurement plans before tenders are announced.</p>
+    <p class="sub">A large share of machinery, equipment and industrial goods in Kazakhstan is imported. Its largest buyers publish their annual procurement plans before tenders are announced.</p>
     <div class="kpis">
       <div class="kpi"><b>$65.4 bn</b><span>imports in 2025, +8.4% on 2024</span></div>
       <div class="kpi"><b>192</b><span>supplier countries in 2025</span></div>
       <div class="kpi"><b>₸1,554 bn</b><span>competitive procurement planned by 165 Samruk-Kazyna group companies for 2026</span></div>
       <div class="kpi"><b>2,567</b><span>manufacturers in Kazakhstan's national registry — your local competition</span></div>
     </div>
-    <p class="source">Sources: State Revenue Committee of the Ministry of Finance of Kazakhstan (customs statistics) and Bureau of National Statistics (EAEU trade); zakup.sk.kz (2026 annual plans); e-ondiris.gov.kz (registry of manufacturers). SMP Grade processing of open data, January 2023 – September 2026.</p>
+    <p class="source">Sources: State Revenue Committee of the Ministry of Finance of Kazakhstan (customs statistics) and Bureau of National Statistics (EAEU trade); zakup.sk.kz (2026 annual plans); e-ondiris.gov.kz (registry of manufacturers). SMPGrade processing of open data, January 2023 – September 2026.</p>
   </div>
 </section>
 
@@ -163,22 +186,14 @@ footer { padding: 30px 0 40px; font-size: 13px; color: var(--muted); border-top:
     <h2>Four steps</h2>
     <p class="sub">Every engagement starts with your product and its HS code.</p>
     <ol class="steps">
-      <li><h3>Call</h3><p>You tell us your product, HS code and target customers.</p></li>
-      <li><h3>Brief</h3><p>We prepare the market, buyers and rules for your code.</p></li>
+      <li><h3>Initial consultation</h3><p>You tell us your product, HS code and target customers.</p></li>
+      <li><h3>Brief</h3><p>We prepare a brief on the market, buyers and rules for your code.</p></li>
       <li><h3>Plan</h3><p>We agree the entry route: distributor, direct tenders or a local company.</p></li>
       <li><h3>Support</h3><p>Registration on procurement portals, documents and preparation for tenders.</p></li>
     </ol>
   </div>
 </section>
 
-<section id="ru">
-  <div class="wrap">
-    <div class="ru" lang="ru">
-      <h3>SMP Grade по-русски</h3>
-      <p>Помогаем иностранным производителям и поставщикам выйти на рынок Казахстана: данные об импорте по коду ТН ВЭД, покупатели и тендеры «Самрук-Казыны», госзакупки и закупки недропользователей, пошлины, НДС и сертификация ЕАЭС, поиск местных партнёров. Отвечаем на русском и английском.</p>
-    </div>
-  </div>
-</section>
 
 <section id="contact" class="contact">
   <div class="wrap">
@@ -197,12 +212,13 @@ footer { padding: 30px 0 40px; font-size: 13px; color: var(--muted); border-top:
         </div>
         <label>Product and HS code<input name="product" type="text" maxlength="160" placeholder="e.g. industrial valves, HS 8481"></label>
         <label>Message <span aria-hidden="true">*</span><textarea name="message" rows="4" required maxlength="2000" placeholder="What you sell, which customers you want to reach, what you need"></textarea></label>
-        <div class="factions"><button class="btn btn-gold" type="submit">Send</button><span class="fnote">Opens your e-mail app with the message ready to send to SMP Grade.</span></div>
+        <div class="factions"><button class="btn btn-gold" type="submit">Send</button><span class="fnote">Opens your e-mail app with the message ready to send to SMPGrade.</span></div>
         <p class="fmsg" role="status" aria-live="polite" hidden></p>
+        <p class="fnote" style="margin:0">By sending this message you agree that SMPGrade will use your name, company, e-mail and message only to reply to your enquiry and prepare an offer. We do not share them with third parties or send newsletters without your separate consent. You can ask us to delete your data at any time: info@smpgrade.com. Details: <a href="privacy">Privacy notice</a>.</p>
       </form>
       <div class="direct">
         <span class="kicker">Or write directly</span>
-        <p><a class="mail" href="mailto:mr.sagnayev@gmail.com?subject=Enquiry%20from%20smpgrade.com">mr.sagnayev@gmail.com</a></p>
+        <p><a class="mail" href="mailto:info@smpgrade.com?subject=Enquiry%20from%20smpgrade.com">info@smpgrade.com</a></p>
         <p class="small">We reply in English or Russian. Your details are used only to answer your enquiry.</p>
       </div>
     </div>
@@ -211,10 +227,10 @@ footer { padding: 30px 0 40px; font-size: 13px; color: var(--muted); border-top:
 </main>
 
 <footer>
-  <div class="wrap">© 2026 SMP Grade — Strategic Market Procurement Guidance. Figures are for information only and are not legal or investment advice.</div>
+  <div class="wrap">© 2026 SMPGrade — Strategic Market Procurement Guidance. Figures are taken from official sources as of the dates shown, for information only. They are not legal, tax, customs or investment advice and are not an official interpretation by any authority or buyer. SMPGrade does not guarantee admission to or award of any tender. <a href="privacy">Privacy notice</a>.</div>
 </footer>
 <script>
-/* Enquiry form: no server — builds an e-mail to SMP Grade in the visitor's mail app (nothing is sent to third parties). */
+/* Enquiry form: no server — builds an e-mail to SMPGrade in the visitor's mail app (nothing is sent to third parties). */
 (function () {
   var f = document.getElementById("enquiry"), msg = f.querySelector(".fmsg");
   f.addEventListener("submit", function (e) {
@@ -224,13 +240,13 @@ footer { padding: 30px 0 40px; font-size: 13px; color: var(--muted); border-top:
       var el = f.elements[n], ok = el.value.trim() !== "" && el.checkValidity();
       el.setAttribute("aria-invalid", ok ? "false" : "true"); if (!ok) bad.push(n === "email" ? "e-mail" : n);
     });
-    if (bad.length) { msg.textContent = "Please fill in: " + bad.join(", "); msg.className = "fmsg"; msg.hidden = false; return; }
+    if (bad.length) { msg.textContent = "Please fill in or correct: " + bad.join(", "); msg.className = "fmsg"; msg.hidden = false; return; }
     var v = function (n) { return f.elements[n].value.trim(); };
     var body = "Name: " + v("name") + "\nCompany: " + v("company") + "\nE-mail: " + v("email") + "\nCountry: " + v("country") +
       "\nProduct / HS code: " + v("product") + "\n\n" + v("message");
-    location.href = "mailto:mr.sagnayev@gmail.com?subject=" + encodeURIComponent("Enquiry from smpgrade.com — " + v("company")) +
+    location.href = "mailto:info@smpgrade.com?subject=" + encodeURIComponent("Enquiry from smpgrade.com — " + v("company")) +
       "&body=" + encodeURIComponent(body);
-    msg.textContent = "Your e-mail app should open with the message. If it does not, write to mr.sagnayev@gmail.com.";
+    msg.textContent = "Your e-mail app should open with the message. If it does not, write to info@smpgrade.com.";
     msg.className = "fmsg ok"; msg.hidden = false;
   });
 })();
