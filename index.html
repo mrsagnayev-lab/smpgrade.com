@@ -122,6 +122,17 @@ footer { padding: 30px 0 40px; font-size: 13px; color: var(--muted); border-top:
   nav .btn { padding: 8px 9px; font-size: 13px; }
   .lang a, .lang span { padding: 8px 5px; font-size: 12px; }
 }
+/*NEWS-CSS-START*/
+.newsgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.ncard { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; background: #fff; text-decoration: none; color: var(--ink); display: grid; gap: 6px; align-content: start; }
+.ncard:hover { border-color: var(--blue); }
+.ncard b { font-size: 17px; line-height: 1.3; }
+.nk { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+.nm { font-size: 13px; color: var(--muted); }
+.nmore { margin: 18px 0 0; }
+@media (max-width: 900px) { .newsgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .newsgrid { grid-template-columns: 1fr; } }
+/*NEWS-CSS-END*/
 </style>
 </head>
 <body>
@@ -194,6 +205,10 @@ footer { padding: 30px 0 40px; font-size: 13px; color: var(--muted); border-top:
   </div>
 </section>
 
+
+<!--NEWS-START-->
+<section id="news"><div class="wrap"><span class="kicker">News</span><h2>Kazakhstan manufacturing news</h2><p class="sub">New plants, construction starts and exports — retold by SMPGrade with a link to each first source.</p><div class="newsgrid"><a class="ncard" href="news-kazazot-builds-nitrogen-complex-mangystau-eye-exports"><span class="nk">Chemicals</span><b>KazAzot builds a nitrogen complex in Mangystau with an eye on exports</b><span class="nm">25 November 2026</span></a><a class="ncard" href="news-kazkrakhmal-launches-corn-deep-processing-plant"><span class="nk">Agri-processing</span><b>Kazkrakhmal launches a corn deep-processing plant</b><span class="nm">18 November 2026</span></a><a class="ncard" href="news-industrial-output-up-9-3-ten-months"><span class="nk">Industry</span><b>Industrial output up 9.3% in ten months</b><span class="nm">17 November 2026</span></a><a class="ncard" href="news-hyundai-engineering-build-gas-plant-karachaganak-feedstock"><span class="nk">Oil &amp; gas</span><b>Hyundai Engineering to build a gas plant for Karachaganak feedstock</b><span class="nm">12 November 2026</span></a></div><p class="nmore"><a href="news">All news →</a> · <a href="ru-news" lang="ru" hreflang="ru">Новости на русском →</a></p></div></section>
+<!--NEWS-END-->
 
 <section id="contact" class="contact">
   <div class="wrap">

@@ -123,6 +123,17 @@ footer { padding: 30px 0 40px; font-size: 13px; color: var(--muted); border-top:
   nav .btn { padding: 8px 9px; font-size: 13px; }
   .lang a, .lang span { padding: 8px 5px; font-size: 12px; }
 }
+/*NEWS-CSS-START*/
+.newsgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.ncard { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; background: #fff; text-decoration: none; color: var(--ink); display: grid; gap: 6px; align-content: start; }
+.ncard:hover { border-color: var(--blue); }
+.ncard b { font-size: 17px; line-height: 1.3; }
+.nk { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+.nm { font-size: 13px; color: var(--muted); }
+.nmore { margin: 18px 0 0; }
+@media (max-width: 900px) { .newsgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .newsgrid { grid-template-columns: 1fr; } }
+/*NEWS-CSS-END*/
 </style>
 </head>
 <body>
@@ -195,6 +206,10 @@ footer { padding: 30px 0 40px; font-size: 13px; color: var(--muted); border-top:
   </div>
 </section>
 
+
+<!--NEWS-START-->
+<section id="news"><div class="wrap"><span class="kicker">Новости</span><h2>Новости производства Казахстана</h2><p class="sub">Новые заводы, начало строек и экспорт — пересказ SMPGrade со ссылкой на первоисточник.</p><div class="newsgrid"><a class="ncard" href="ru-news-kazazot-builds-nitrogen-complex-mangystau-eye-exports"><span class="nk">Химия</span><b>KazAzot строит азотный комплекс в Мангистау и нацелен на экспорт</b><span class="nm">25 ноября 2026</span></a><a class="ncard" href="ru-news-kazkrakhmal-launches-corn-deep-processing-plant"><span class="nk">Агропереработка</span><b>«Казкрахмал» запустил завод глубокой переработки кукурузы</b><span class="nm">18 ноября 2026</span></a><a class="ncard" href="ru-news-industrial-output-up-9-3-ten-months"><span class="nk">Промышленность</span><b>Промышленное производство выросло на 9,3% за десять месяцев</b><span class="nm">17 ноября 2026</span></a><a class="ncard" href="ru-news-hyundai-engineering-build-gas-plant-karachaganak-feedstock"><span class="nk">Нефть и газ</span><b>Hyundai Engineering построит газовый завод для сырья Карачаганака</b><span class="nm">12 ноября 2026</span></a></div><p class="nmore"><a href="ru-news">Все новости →</a> · <a href="news" lang="en" hreflang="en">News in English →</a></p></div></section>
+<!--NEWS-END-->
 
 <section id="contact" class="contact">
   <div class="wrap">
